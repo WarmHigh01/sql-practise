@@ -40,7 +40,7 @@ Tools: SQLite, Git, GitHub
 
 **Reproduce:** clone the dataset next to this project, open SQLite and run `.read berka_setup.sql`, then `berka_queries.sql`.
 
-**Next steps:** test loan size and duration against bad loans, then build a Power BI dashboard.
+**Next steps:** look at transaction behaviour before loans go bad, using the 1 million row `trans` table.
 
 ### Update: what predicts bad loans?
 
@@ -51,3 +51,9 @@ I tested loan size and loan length against the bad-loan rate (status B or D).
 - **The pattern survives a stricter test.** Looking only at finished loans (status A paid, B unpaid), 19.0% of loans of 100k and over were unpaid (15 of 79), against 10.3% of smaller loans (16 of 155).
 
 **Caution:** most bad loans in the largest band (28 of 35) are still-running loans in debt, and this shows an association, not a cause. Amounts are in the dataset's own currency units. Queries are in `berka_queries.sql` (Q4 to Q6).
+
+### Dashboard
+
+Built in Power BI from `loans_for_powerbi.csv` (exported with `berka_export.sql`). The file is `berka_loan_dashboard.pbix`.
+
+![Berka loan risk dashboard](Dashboard.png)
