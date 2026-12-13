@@ -21,3 +21,23 @@ Tools: SQLite, Git, GitHub
 **Lesson:** The first import stored `amount` as text, which made a filter return every row. I fixed it by defining the column types before importing.
 
 **Next step:** repeat this analysis in Power BI.
+
+## Project: Loan risk in a real Czech bank dataset (Berka)
+
+**Question:** Which regions have the most "bad" loans, and how far can we trust that?
+
+**Data:** The Berka dataset (PKDD'99 Discovery Challenge), real anonymised data from a Czech bank, 1993-1998: 8 linked tables, 682 loans and about 1.06 million transactions. Source: https://github.com/jlacko/berka-dataset (not copied here because of file size).
+
+**Method:** I defined typed tables in SQLite, imported the semicolon-separated files, checked row counts against the documentation, then joined `loan`, `account` and `district` to get the region of every loan. A loan counts as "bad" if its status is B (finished, unpaid) or D (running, in debt).
+
+**Findings:**
+- 76 of 682 loans (about 11%) are bad.
+- West Bohemia (15.8%), north Moravia (15.4%) and south Bohemia (15.0%) are highest; north Bohemia is lowest at 1.6% (1 bad loan out of 61).
+- Each region has only 57 to 129 loans, so two fewer bad loans would move west Bohemia from 15.8% to 12.3%. The regional differences are weak evidence.
+- Loans in debt (status D) are much larger on average than finished, paid loans (status A), so loan size may matter more than region.
+
+**Limits:** Status B and D mix finished and still-running loans, the data is old, and these are patterns, not causes.
+
+**Reproduce:** clone the dataset next to this project, open SQLite and run `.read berka_setup.sql`, then `berka_queries.sql`.
+
+**Next steps:** test loan size and duration against bad loans, then build a Power BI dashboard.
