@@ -57,3 +57,7 @@ I tested loan size and loan length against the bad-loan rate (status B or D).
 Built in Power BI from `loans_for_powerbi.csv` (exported with `berka_export.sql`). The file is `berka_loan_dashboard.pbix`.
 
 ![Berka loan risk dashboard](Dashboard.png)
+
+### Related project
+
+[Loan early-warning: a business analysis case](https://github.com/WarmHigh01/loan-early-warning) turns the loan-size finding above into requirements, user stories and process diagrams for a fictional bank.
