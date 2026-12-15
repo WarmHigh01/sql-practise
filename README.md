@@ -61,3 +61,7 @@ Built in Power BI from `loans_for_powerbi.csv` (exported with `berka_export.sql`
 ### Related project
 
 [Loan early-warning: a business analysis case](https://github.com/WarmHigh01/loan-early-warning) turns the loan-size finding above into requirements, user stories and process diagrams for a fictional bank.
+
+### Related project
+
+[Loan early-warning app](https://github.com/WarmHigh01/loan-early-warning-app) turns the loan-size and account-behaviour findings from this analysis into a working Python and Flask app with automated tests.
